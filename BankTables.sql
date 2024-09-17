@@ -1,0 +1,40 @@
+CREATE DATABASE Bank;
+
+CREATE TABLE Customer(
+Name VARCHAR(60) NOT NULL,
+Email VARCHAR(60) NOT NULL UNIQUE,
+CustomerID INT PRIMARY KEY AUTO_INCREMENT,
+PhoneNumber VARCHAR(13) NOT NULL,
+Address VARCHAR(50) NOT NULL
+);
+
+CREATE TABLE Accounts(
+Balance FLOAT NOT NULL,
+AccountStatus BOOl NOT NULL,
+AccountID INT PRIMARY KEY Auto_increment,
+AccountType VARCHAR(40) NOT NULL,
+FOREIGN KEY (CustomerID) REFERENCES Customer(CustomerID)
+);
+
+CREATE TABLE Transactions(
+Amount FlOAT NOT NULL,
+TypeTransaction VARCHAR(40) NOT NULL,
+FOREIGN KEY (AccountID) REFERENCES Accounts(AccountID),
+TransactionID INT PRIMARY KEY,
+TransactionDate DATE NOT NULL,
+FOREIGN KEY (CustomerID) REFERENCES Customer(CustomerID)
+);
+
+CREATE TABLE TransactionCard(
+CardType VARCHAR(20) NOT NULL,
+FOREIGN KEY (TransactionID) REFERENCES Accounts(TransactionID)
+);
+
+CREATE TABLE Loan(
+LoanAmount DECIMAL(15,2) NOT NULL,
+InterestRate DECIMAL(4,2) NOT NULL,
+FOREIGN KEY (CustomerID) REFERENCES Customer(CustomerID),
+LoanStatus VARCHAR(20) NOT NULL,
+LoanID INT PRIMARY KEY,
+FOREIGN KEY (CustomerID) REFERENCES Customer(CustomerID)
+);
