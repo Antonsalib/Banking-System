@@ -9,25 +9,27 @@ Address VARCHAR(50) NOT NULL
 );
 
 CREATE TABLE Accounts(
+AccountID INT PRIMARY KEY Auto_increment,
+CustomerID INT NOT NULL,
 Balance FLOAT NOT NULL,
 AccountStatus BOOl NOT NULL,
-AccountID INT PRIMARY KEY Auto_increment,
 AccountType VARCHAR(40) NOT NULL,
 FOREIGN KEY (CustomerID) REFERENCES Customer(CustomerID)
 );
 
 CREATE TABLE Transactions(
-Amount FlOAT NOT NULL,
-TypeTransaction VARCHAR(40) NOT NULL,
-FOREIGN KEY (AccountID) REFERENCES Accounts(AccountID),
 TransactionID INT PRIMARY KEY,
+Account_ID INT NOT NULL,
+Amount FLOAT NOT NULL,
 TransactionDate DATE NOT NULL,
-FOREIGN KEY (CustomerID) REFERENCES Customer(CustomerID)
+CardType_ID INT,
+FOREIGN KEY (AccountID) REFERENCES Accounts(AccountID),
+FOREIGN KEY (CardType_ID) REFERENCES CardType(CardType_ID)
 );
 
-CREATE TABLE TransactionCard(
-CardType VARCHAR(20) NOT NULL,
-FOREIGN KEY (TransactionID) REFERENCES Accounts(TransactionID)
+CREATE TABLE CardType(
+CardType_ID INT PRIMARY KEY,
+CardType_Name VARCHAR(20) NOT NULL
 );
 
 CREATE TABLE Loan(
@@ -35,6 +37,5 @@ LoanAmount DECIMAL(15,2) NOT NULL,
 InterestRate DECIMAL(4,2) NOT NULL,
 FOREIGN KEY (CustomerID) REFERENCES Customer(CustomerID),
 LoanStatus VARCHAR(20) NOT NULL,
-LoanID INT PRIMARY KEY,
-FOREIGN KEY (CustomerID) REFERENCES Customer(CustomerID)
+LoanID INT PRIMARY KEY
 );
