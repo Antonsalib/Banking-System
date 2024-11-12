@@ -13,7 +13,7 @@ VALUES (12.24, 'Payment', 42561, '2013-23-06'),
        (43.54,'Refund', 42532, '2010-12-02'),
        (12.00, 'ChargeBack', 30022, '2012-12-12');
 
-INSERT INTO TransactionCard (CardType)
+INSERT INTO CardType (CardType_Name)
 VALUES ('Debit Card'),
 	   ('Credit Card'),
        ('Debit Card');
