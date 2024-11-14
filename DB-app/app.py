@@ -1,7 +1,7 @@
 from core import app
 from flask import redirect, request 
 from flask.templating import render_template
-from models import Actor, ActorInfo
+from models import Customer
 
 # A decorator used to tell the application 
 # which URL is associated with which function 
@@ -23,12 +23,12 @@ def index():
 	return render_template('index.html', actors=actors)
 
 # APP ROUTE TO RENDER FORM TO ADD ACTOR DATA
-@app.route('/add_data')
+@app.route('/add_customer')
 def add_data():
 	return render_template('add_actor.html')
 
 # APP ROUTE TO CALL FUNCTION TO ADD ACTOR
-@app.route('/add', methods=["POST"])
+@app.route('/add_customer', methods=["POST"])
 def add_actor():
 	
 	# In this function we will input data from the 
@@ -36,12 +36,15 @@ def add_actor():
 	# Remember that inside the get the name should
 	# exactly be the same as that in the html
 	# input fields
-	first_name = request.form.get("first_name")
-	last_name = request.form.get("last_name")
+	FirstName = request.form.get("FirstName")
+	LastName = request.form.get("LastName")
+	Address = request.form.get("Address")
+	Email = request.form.get("Email")
+	PhoneNumber = request.form.get("PhoneNumber")
 
 	# call model function that will store data as a row in our datatable
-	if first_name != '' and last_name != '':
-		Actor.add_actor(first_name, last_name)
+	if FirstName != '' and LastName != '' and Address != '' and Email != '' and PhoneNumber != '':
+		Customer.add_customer(FirstName, LastName, Address, Email, PhoneNumber)
 		return redirect('/')
 	else:
 		return redirect('/')
