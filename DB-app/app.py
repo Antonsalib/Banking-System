@@ -10,26 +10,26 @@ def hello():
 	return 'HELLO'
 
 # APP ROUTE TO GET RESULTS FOR SELECT QUERY 
-@app.route('/get_actors', methods=['GET','POST']) 
+@app.route('/get_customer', methods=['GET','POST']) 
 def get_results(): 
-    actors = Actor.get_actors()  
-    return actors 
+    customer = Customer.get_customer()  
+    return customer 
 
-# APP ROUTE TO RENDER HOME PAGE WITH LIST OF ACTORS
+# APP ROUTE TO RENDER HOME PAGE WITH LIST OF CUSTOMERS
 @app.route('/')
 def index():
 	# Query all data and then pass it to the template
-	actors = Actor.get_actors()
-	return render_template('index.html', actors=actors)
+	customer = Customer.get_customer()
+	return render_template('customer_index.html', customer=customer)
 
-# APP ROUTE TO RENDER FORM TO ADD ACTOR DATA
+# APP ROUTE TO RENDER FORM TO ADD CUSTOMER DATA
 @app.route('/add_customer')
 def add_data():
-	return render_template('add_actor.html')
+	return render_template('add_customer.html')
 
-# APP ROUTE TO CALL FUNCTION TO ADD ACTOR
+# APP ROUTE TO CALL FUNCTION TO ADD CUSTOMER
 @app.route('/add_customer', methods=["POST"])
-def add_actor():
+def add_customer():
 	
 	# In this function we will input data from the 
 	# form page and store it in our database.
@@ -49,18 +49,18 @@ def add_actor():
 	else:
 		return redirect('/')
 
-# APP ROUTE TO CALL FUNCTION TO DELETE ACTOR
+# APP ROUTE TO CALL FUNCTION TO DELETE CUSTOMER
 @app.route('/delete/<int:id>')
-def delete_actor(id):
+def delete_customer(CustomerID):
 	# Deletes the data on the basis of unique id and 
 	# redirects to home page
-	Actor.delete_actor(id)
+	Customer.delete_customer(CustomerID)
 	return redirect('/')
 
-# APP ROUTE TO CALL FUNCTION TO RETRIEVE AND RETURN ACTOR INFO
-@app.route('/actor_info')
-def get_actor_info():
-	return ActorInfo.get_actor_info()
+# APP ROUTE TO CALL FUNCTION TO RETRIEVE AND RETURN CUSTOMER INFO
+@app.route('/customer_info')
+def get_customer_info():
+	return CustomerInfo.get_customer_info()
 
 if __name__=='__main__': 
     app.run(port=8000, debug=True) 

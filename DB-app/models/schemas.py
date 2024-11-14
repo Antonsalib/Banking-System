@@ -13,8 +13,8 @@ class Customer(db.Model):
     Address = db.Column(db.String(50), nullable=False)
  
     def __repr__(self):
-        return f"CustomerID: {self.CustomerID}, FirstName: {self.FirstName}, LastName: {self.LastName},
-        Email: {self.Email}, PhoneNumber: {self.PhoneNumber}, Address: {self.Address}"
+        return (f"CustomerID: {self.CustomerID}, FirstName: {self.FirstName}, LastName: {self.LastName},
+        Email: {self.Email}, PhoneNumber: {self.PhoneNumber}, Address: {self.Address}")
     
 class Accounts(db.Model):
 
@@ -25,8 +25,8 @@ class Accounts(db.Model):
     AccountType = db.Column(db.String(40), nullable=False)
 
     def __repr__(self):
-        return f"AccountID: {self.AccountID}, CustomerID: {self.CustomerID}, 
-        Balance: {self.Balance}, AccountStatus: {self.AccountStatus}, AccountType: {self.AccountType}"
+        return (f"AccountID: {self.AccountID}, CustomerID: {self.CustomerID}, 
+        Balance: {self.Balance}, AccountStatus: {self.AccountStatus}, AccountType: {self.AccountType}")
     
 class Transaction(db.Model):
 
@@ -47,7 +47,7 @@ class CardType(db.Model):
     CardType_Name = db.Column(db.String(20), nullable=False)
  
     def __repr__(self):
-        return f"CardType_ID: {self.CardType_ID}, CardType_Name: {self.CardType_Name}"
+        return (f"CardType_ID: {self.CardType_ID}, CardType_Name: {self.CardType_Name}")
 
 class Loan(db.Model):
  
@@ -58,5 +58,5 @@ class Loan(db.Model):
     LoanStatus = db.Column(db.String(20), nullable=False)
 
     def __repr__(self):
-        return f"LoanID: {self.LoanID}, LoanAmount: {self.LoanAmount}, 
-        InterestRate: {self.InterestRate}, CustomerID: {self.CustomerID}, LoanStatus: {self.LoanStatus}"
+        return (f"LoanID: {self.LoanID}, LoanAmount: {self.LoanAmount}, 
+        InterestRate: {self.InterestRate}, CustomerID: {self.CustomerID}, LoanStatus: {self.LoanStatus}")
