@@ -5,7 +5,7 @@ from core import ma, db
 
 def get_customer(): 
     all_customer = Customer.query.all()
-    return Customer_schema.dump(all_actors)
+    return customer_schema.dump(all_customer)
 
 def add_Customer(first_name, last_name):
     a = Customer(first_name=first_name, last_name=last_name, last_update=func.now())
