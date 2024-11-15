@@ -5,14 +5,14 @@ from core import ma, db
 
 def get_customer(): 
     all_customer = Customer.query.all()
-    return Customer_schema.dump(all_actors)
+    return customer_schema.dump(all_customer)
 
-def add_Customer(first_name, last_name):
-    a = Customer(first_name=first_name, last_name=last_name, last_update=func.now())
+def add_customer(FirstName, LastName, Address, Email, PhoneNumber):
+    a = customer(FirstName=FirstName, LastName=LastName, Address=Address, Email=Email, PhoneNumber=PhoneNumber)
     db.session.add(a)
     db.session.commit()
 
-def delete_Customer(id):
+def delete_customer(id):
 	# Deletes the data on the basis of unique id and 
 	# redirects to home page
 	data = Customer.query.get(id)
