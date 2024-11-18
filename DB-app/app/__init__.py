@@ -1,0 +1,35 @@
+from flask import Flask
+from flask_mysqldb import MySQL
+from flask_sqlalchemy import SQLAlchemy
+from flask_marshmallow import Marshmallow
+import urllib.parse
+import yaml
+
+# Initialize SQLAlchemy and Marshmallow
+db = SQLAlchemy()
+ma = Marshmallow()
+
+def create_app():
+    app = Flask(__name__)
+
+    # Load database configuration from YAML
+    db_config = yaml.safe_load(open('db.yaml'))
+    raw_password = db_config['mysql_password']
+
+    # URL encode the password to handle special characters like '@'
+    encoded_password = urllib.parse.quote_plus(raw_password)
+
+    # Construct the SQLAlchemy URI using the encoded password
+    app.config['SQLALCHEMY_DATABASE_URI'] = f"mysql+pymysql://root:{encoded_password}@localhost/Bank"
+
+    app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
+
+    # Initialize SQLAlchemy and Marshmallow with the app
+    db.init_app(app)
+    ma.init_app(app)
+
+    # Register blueprints for routing
+    from .routes.customers import bp 
+    app.register_blueprint(bp)
+
+    return app
