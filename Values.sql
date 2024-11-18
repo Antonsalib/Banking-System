@@ -1,7 +1,7 @@
-INSERT INTO Customer (Name, Email, PhoneNumber, Address)
-VALUES ('Gaethan', 'gaethan23@gmail.com', 6154567878, '204 bell road'),
-       ( 'Anton', 'anton@gmail.com', 615762878, '290 hickory'),
-       ( 'Holly', 'holy@ggmail,com', 615978988, '16 hard pike');
+INSERT INTO Customers (FirstName, LastName, Email, PhoneNumber, Address)
+VALUES ('Gaethan', 'Okombi', 'gaethan23@gmail.com', 6154567878, '204 bell road'),
+       ( 'Anton', ' Name', 'anton@gmail.com', 615762878, '290 hickory'),
+       ( 'Holly', 'Name', 'holy@ggmail,com', 615978988, '16 hard pike');
 
 INSERT INTO Accounts (Balance, AccountStatus, AccountType)
 VALUES (2000.11, 'Active', 'Checking'),
