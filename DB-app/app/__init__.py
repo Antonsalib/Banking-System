@@ -28,8 +28,12 @@ def create_app():
     db.init_app(app)
     ma.init_app(app)
 
-    # Register blueprints for routing
+    # Register blueprints for Transaction
+    from .routes.transactions import tp 
+    app.register_blueprint(tp, url_prefix='/transactions')
+
+    # Register blueprints for Customer
     from .routes.customers import bp 
-    app.register_blueprint(bp)
+    app.register_blueprint(bp, url_prefix='/customers')
 
     return app

@@ -1,12 +1,21 @@
-from flask import Blueprint, render_template, request, redirect
+from flask import Blueprint, render_template, request, redirect, url_for
 from .. import db
-from ..models import Customer, customer_schema, customers_schema
+from ..models import Customer
 
 # Blueprint for customer routes
 bp = Blueprint('customer', __name__)
 
-@bp.route('/', methods=['GET', 'POST'])
-def index():
+@bp.route('/', methods=['GET'])
+def Customers():
+    # Fetch all users from database
+    customers = Customer.query.all()
+    if Customers:
+        return render_template('customers.html', customers=customers)
+    else:
+        return "No customers found"
+
+@bp.route('/add', methods=['GET', 'POST'])
+def add_customer():
     if request.method == 'POST':
         userDetails = request.form
         first_name = userDetails['first_name']
@@ -25,14 +34,6 @@ def index():
         db.session.add(new_customer)
         db.session.commit()
 
-        return redirect('/Customers')
-    return render_template('index.html')
+        return redirect(url_for('customer.Customers'))
+    return render_template('add_customer.html')
 
-@bp.route('/Customers')
-def Customers():
-    # Fetch all users from database
-    customers = Customer.query.all()
-    if Customers:
-        return render_template('customers.html', Customers=customers)
-    else:
-        return "No customers found"

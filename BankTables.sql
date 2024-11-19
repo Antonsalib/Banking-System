@@ -22,7 +22,7 @@ CREATE TABLE Accounts(
 CREATE TABLE Transactions(
     transaction_id INT PRIMARY KEY AUTO_INCREMENT,
     account_id INT NOT NULL,
-    amount DECIMAL(15, 2) NOT NULL,
+    amount FLOAT NOT NULL,
     transaction_date DATE NOT NULL,
     transaction_type ENUM('Debit', 'Credit', 'Check') NOT NULL,
     FOREIGN KEY (account_id) REFERENCES Accounts(account_id)

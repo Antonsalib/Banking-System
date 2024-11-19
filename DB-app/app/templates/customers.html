@@ -4,36 +4,39 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Users</title>
+    <title>Customers</title>
 </head>
 <body>
-    <h1>Users List</h1>
-    <table>
-        <thead>
-            <tr>
-                <th>ID</th>
-                <th>First Name</th>
-                <th>Last Name</th>
-                <th>Email</th>
-                <th>Address</th>
-            </tr>
-        </thead>
-        <tbody>
-            {% for customer in Customers %}
-            <tr>
-                <td>{{ customer.customer_id }}</td>
-                <td>{{ customer.first_name }}</td>
-                <td>{{ customer.last_name }}</td>
-                <td>{{ customer.email }}</td>
-                <td>{{ customer.phone_number}}</td>
-                <td>{{ customer.address}}</td>
-            </tr>
-            {% else %}
-            <tr>
-                <td colspan="2">No customers found</td>
-            </tr>
-            {% endfor %}
-        </tbody>
-    </table>
+    <h1>Customerss List</h1>
+    <a href="{{ url_for('customer.add_customer') }}">ADD</a>
+        <br>
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>First Name</th>
+                    <th>Last Name</th>
+                    <th>Email</th>
+                    <th>Phone Number</th>
+                    <th>Address</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for customer in customers %}
+                <tr>
+                    <td>{{ customer.customer_id }}</td>
+                    <td>{{ customer.first_name }}</td>
+                    <td>{{ customer.last_name }}</td>
+                    <td>{{ customer.email }}</td>
+                    <td>{{ customer.phone_number}}</td>
+                    <td>{{ customer.address}}</td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="6">No customers found</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
 </body>
 </html>

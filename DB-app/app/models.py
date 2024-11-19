@@ -4,7 +4,7 @@ from flask_marshmallow import Marshmallow
 # Initialize Marshmallow
 ma = Marshmallow()
 
-# Define the User model
+# Define the Customer model
 class Customer(db.Model):
     __tablename__ = 'Customers' 
     customer_id = db.Column(db.Integer, primary_key=True, autoincrement=True)
@@ -21,11 +21,34 @@ class Customer(db.Model):
         self.phone_number = phone_number
         self.address = address
 
-# Define the Marshmallow schema for User
+# Define the Marshmallow schema for Customer
 class CustomerSchema(ma.SQLAlchemyAutoSchema):
     class Meta:
         model = Customer
 
+# Define the Transaction model
+class Transaction(db.Model):
+    __tablename__ = 'Transactions'
+    transaction_id = db.Column(db.Integer, primary_key=True, autoincrement=True)
+    account_id = db.Column(db.Integer, db.ForeignKey('Customers.customer_id'), nullable=False)
+    amount = db.Column(db.Float, nullable=False)
+    transaction_date = db.Column(db.Date, nullable=False)
+    transaction_type = db.Column(db.Enum('Debit', 'Credit', 'Check'), nullable=False)
+
+    def __init__(self, account_id, amount, transaction_date, transaction_type):
+        self.account_id = account_id
+        self.amount = amount
+        self.transaction_date = transaction_date
+        self.transaction_type = transaction_type
+    
+# Define the Marshmallow schema for Transaction
+class TransactionSchema(ma.SQLAlchemyAutoSchema):
+    class Meta:
+        model = Transaction
+
+
 # Initialize the schema
 customer_schema = CustomerSchema()
 customers_schema = CustomerSchema(many=True)
+transaction_schema =  TransactionSchema()
+transactions_schema = TransactionSchema(many=True)
