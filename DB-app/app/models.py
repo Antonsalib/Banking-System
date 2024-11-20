@@ -21,6 +21,21 @@ class Customer(db.Model):
         self.phone_number = phone_number
         self.address = address
 
+class Loan(db.Model):
+    __tablename__ = 'Loan'
+    loan_id = db.Column(db.Integer, primary_key=True, autoincrement=True)
+    customer_id = db.Column(db.Integer, db.ForeignKey('Customer.customer_id'), nullable=False)
+    loan_amount = db.Column(db.Decimal(15,2), nullable=False)
+    interest_rate = db.Column(db.Decimal(5,2), nullable=False)
+    loan_status = db.Column(db.Enum('Approved', 'Pending', 'Closed'), nullable=False)
+    
+    def __init__(self, loan_id, customer_id, loan_amount, interest_rate, loan_status):
+        self.loan_id = loan_id
+        self.customer_id = customer_id
+        self.loan_amount = loan_amount
+        self.interest_rate = interest_rate
+        self.loan_status = loan_status
+
 # Define the Marshmallow schema for Customer
 class CustomerSchema(ma.SQLAlchemyAutoSchema):
     class Meta:
@@ -47,8 +62,15 @@ class TransactionSchema(ma.SQLAlchemyAutoSchema):
         model = Transaction
 
 
+class LoanSchema(ma.SQLAlchemyAutoSchema):
+    class Meta:
+        model = Loan
+
 # Initialize the schema
 customer_schema = CustomerSchema()
 customers_schema = CustomerSchema(many=True)
 transaction_schema =  TransactionSchema()
 transactions_schema = TransactionSchema(many=True)
+
+loan_schema = LoanSchema()
+loans_schema = LoanSchema(many=True)
