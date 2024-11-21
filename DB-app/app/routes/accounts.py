@@ -1,16 +1,16 @@
 from flask import Blueprint, render_template, request, redirect
 from .. import db
-from ..models import Accounts, accounts_schema, accounts_schema
+from ..models import Account, account_schema, account_schema
 
 # Blueprint for customer routes
-tp = Blueprint('accounts', __name__)
+tp = Blueprint('account', __name__)
 
-@tp.route('/Accounts')
-def Accounts():
+@tp.route('/Account')
+def Account():
     # Fetch all users from database
-    accounts = Accounts.query.all()
-    if Accounts:
-        return render_template('Accounts.html', Accounts=accounts)
+    account = Account.query.all()
+    if Account:
+        return render_template('Account.html', Account=account)
     else:
         return "No customers found"
 
@@ -25,7 +25,7 @@ def add_accounts():
         account_type = userDetails['account_type']
         
         # Creating new user object using SQLAlchemy
-        new_customer = Accounts(
+        new_customer = Account(
             account_id=account_id, 
             customer_id=customer_id,
             balance=balance,
@@ -34,5 +34,5 @@ def add_accounts():
         db.session.add(new_customer)
         db.session.commit()
 
-        return redirect('/Accounts')
-    return render_template('add_accounts.html')
+        return redirect('/Account')
+    return render_template('add_account.html')
