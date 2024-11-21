@@ -37,7 +37,7 @@ def create_app():
     app.register_blueprint(bp, url_prefix='/customers')
 
     # Register blueprints for Account
-    from .routes.account import bp 
-    app.register_blueprint(bp, url_prefix='/account')
+    from .routes.account import ap 
+    app.register_blueprint(ap, url_prefix='/account')
 
     return app

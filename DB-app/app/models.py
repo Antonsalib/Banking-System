@@ -82,6 +82,7 @@ class Account(db.Model):
         self.account_status = account_status
         self.account_type = account_type
 
+#Define the Marshmellow schema for Account
 class AccountSchema(ma.SQLAlchemyAutoSchema):
     class Meta:
         model = Account
