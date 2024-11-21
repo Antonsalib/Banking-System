@@ -1,0 +1,40 @@
+<!-- users.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loans</title>
+</head>
+<body>
+    <h1>Customerss List</h1>
+    <a href="{{ url_for('loan.add_loan') }}">ADD</a>
+        <br>
+        <table>
+            <thead>
+                <tr>
+                    <th>Loan ID</th>
+                    <th>Customer ID</th>
+                    <th>Loan Amount</th>
+                    <th>Interest Rate</th>
+                    <th>Loan Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for loan in loans %}
+                <tr>
+                    <td>{{ customer.loan_id }}</td>
+                    <td>{{ customer.customer_id }}</td>
+                    <td>{{ customer.loan_amount }}</td>
+                    <td>{{ customer.interest_rate }}</td>
+                    <td>{{ customer.loan_status }}</td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="6">No loans found</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+</body>
+</html>
