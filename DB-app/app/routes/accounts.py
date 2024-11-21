@@ -1,11 +1,11 @@
-from flask import Blueprint, render_template, request, redirect
+from flask import Blueprint, render_template, request, redirect, url_for
 from .. import db
-from ..models import Account, account_schema, account_schema
+from ..models import Account
 
 # Blueprint for customer routes
-tp = Blueprint('account', __name__)
+ap = Blueprint('account', __name__)
 
-@tp.route('/Account')
+@ap.route('/Account')
 def Account():
     # Fetch all users from database
     account = Account.query.all()
@@ -14,7 +14,7 @@ def Account():
     else:
         return "No customers found"
 
-@tp.route('/', methods=['GET', 'POST'])
+@ap.route('/', methods=['GET', 'POST'])
 def add_accounts():
     if request.method == 'POST':
         userDetails = request.form
@@ -34,5 +34,5 @@ def add_accounts():
         db.session.add(new_customer)
         db.session.commit()
 
-        return redirect('/Account')
+        return redirect(url_for('account.Account'))
     return render_template('add_account.html')
