@@ -1,0 +1,40 @@
+<!-- users.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Accounts</title>
+</head>
+<body>
+    <h1>Accounts List</h1>
+    <a href="{{ url_for('account.add_account') }}">ADD</a>
+        <br>
+        <table>
+            <thead>
+                <tr>
+                    <th>Account ID</th>
+                    <th>Customer ID</th>
+                    <th>Balance</th>
+                    <th>Status</th>
+                    <th>Type</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for account in accounts %}
+                <tr>
+                    <td>{{ account.account_id }}</td>
+                    <td>{{ account.customer_id }}</td>
+                    <td>{{ account.balance }}</td>
+                    <td>{{ account.account_status }}</td>
+                    <td>{{ account.account_type }}</td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="6">No accounts found</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+</body>
+</html>

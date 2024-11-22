@@ -5,17 +5,17 @@ from ..models import Account
 # Blueprint for customer routes
 ap = Blueprint('account', __name__)
 
-@ap.route('/Account')
-def Account():
+@ap.route('/Accounts')
+def Accounts():
     # Fetch all users from database
-    account = Account.query.all()
-    if Account:
-        return render_template('Account.html', Account=account)
+    accounts = Account.query.all()
+    if Accounts:
+        return render_template('accounts.html', accounts=account)
     else:
-        return "No customers found"
+        return "No account found"
 
 @ap.route('/', methods=['GET', 'POST'])
-def add_accounts():
+def add_account():
     if request.method == 'POST':
         userDetails = request.form
         account_id = userDetails['account_id']
@@ -25,14 +25,14 @@ def add_accounts():
         account_type = userDetails['account_type']
         
         # Creating new user object using SQLAlchemy
-        new_customer = Account(
+        new_account = Account(
             account_id=account_id, 
             customer_id=customer_id,
             balance=balance,
             account_status=account_status,
             account_type=account_type)
-        db.session.add(new_customer)
+        db.session.add(new_account)
         db.session.commit()
 
-        return redirect(url_for('account.Account'))
+        return redirect(url_for('account.Accounts'))
     return render_template('add_account.html')
