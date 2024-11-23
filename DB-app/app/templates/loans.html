@@ -1,15 +1,21 @@
-<!-- users.html -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Loans</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
 </head>
 <body>
-    <h1>Loans List</h1>
-    <a href="{{ url_for('loan.add_loan') }}">ADD</a>
-        <br>
+    <header>
+        <h1>Loan Management System</h1>
+    </header>
+    <nav>
+        <a href="{{ url_for('index') }}" class="btn">Home</a>
+        <a href="{{ url_for('loan.add_loan') }}" class="btn">Add Loan</a>
+    </nav>
+    <div class="container">
+        <a href="{{ url_for('loan.add_loan') }}" class="add-button">Add New Loan</a>
         <table>
             <thead>
                 <tr>
@@ -25,16 +31,17 @@
                 <tr>
                     <td>{{ loan[0] }}</td> <!-- loan_id -->
                     <td>{{ loan[4] }} {{ loan[5] }}</td> <!-- first_name + last_name -->
-                    <td>{{ loan[1] }}</td> <!-- loan_amount -->
-                    <td>{{ loan[2] }}</td> <!-- interest_rate -->
+                    <td>${{ "%.2f" | format(loan[1]) }}</td> <!-- loan_amount -->
+                    <td>{{ "%.2f" | format(loan[2]) }}%</td> <!-- interest_rate -->
                     <td>{{ loan[3] }}</td> <!-- loan_status -->
                 </tr>
                 {% else %}
                 <tr>
-                    <td colspan="6">No loans found</td>
+                    <td colspan="5" class="no-loans">No loans found</td>
                 </tr>
                 {% endfor %}
             </tbody>
         </table>
+    </div>
 </body>
 </html>

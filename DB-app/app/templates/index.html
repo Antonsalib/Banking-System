@@ -1,13 +1,42 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-	<title>Index Page</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Management Portal</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='index_style.css') }}">
 </head>
 <body>
-	<h3>Options</h3>
-	<a href="/customers">Customers</a><br>
-   	<a href="/transactions">Transactions</a><br>
-   	<a href="/loans">Loans</a><br>
-     
+    <header class="header">
+        <h1>Welcome to the Management Portal</h1>
+    </header>
+
+    <div class="container">
+        <!-- Left Sidebar -->
+        <aside class="sidebar">
+            <h3 class="action">Actions</h3>
+            <a href="#" class="btn">Add</a>
+            <a href="#" class="btn">Delete</a>
+            <a href="#" class="btn">Update</a>
+            <a href="#" class="btn">Search</a>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="table-buttons">
+                <a href="/customers"class="table-btn customers">Customers</a>
+                <a href="/accounts" class="table-btn accounts">Accounts</a>
+                <a href="/loans" class="table-btn loans">Loans</a><br>
+                <a href="/transactions" class="table-btn transactions">Transactions</a>
+                <a href="/transaction_cards" class="table-btn transactionCards">Transaction Cards</a>
+            </div>
+        </main>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; 2024 Management Portal | All rights reserved.</p>
+    </footer>
 </body>
 </html>
+

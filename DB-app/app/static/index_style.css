@@ -1,0 +1,209 @@
+/* General reset for consistency */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Page Layout */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f9;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    grid-template-areas:
+        "header"
+        "content"
+        "footer";
+    min-height: 100vh;
+}
+
+/* Header */
+.header {
+    grid-area: header;
+    background-color: #4caf50;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    font-size: 1.8rem;
+    font-weight: bold;
+    box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+/* Container Layout */
+.container {
+    display: flex;
+    flex: 1;
+    grid-area: content;
+}
+
+/* Sidebar */
+.sidebar {
+    background-color: #f03869; /* Bright and bold color for the sidebar */
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    border-right: 2px solid #ddd;
+    width: 250px;
+    box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1); /* Adds subtle depth */
+    position: relative;
+}
+
+/* Sidebar Header (Actions) */
+.sidebar h3 {
+    font-size: 1.5rem;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    padding: 15px;
+    background-color: #333; /* Dark color for contrast */
+    color: #fff;
+    text-align: center;
+    border-radius: 8px; /* Rounded corners */
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2); /* Slight shadow for depth */
+}
+
+/* Sidebar Buttons */
+.sidebar .btn {
+    background-color: #0073e6; /* Vibrant blue button */
+    color: white;
+    padding: 15px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1rem;
+    text-align: center;
+    text-decoration: none;
+    text-transform: capitalize;
+    box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1); /* Adds depth */
+    transition: transform 0.2s, background-color 0.2s; /* Smooth animations */
+}
+
+/* Sidebar Hover Effect for Overall Area */
+.sidebar:hover {
+    background-color: #e0275c; /* Slightly darker pink when hovered */
+    transition: background-color 0.3s; /* Smooth color transition */
+}
+
+/* Sidebar */
+.sidebar {
+    background-color: #f03869; /* Bright and bold color for the sidebar */
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    border-right: 2px solid #ddd;
+    width: 250px;
+    box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1); /* Adds subtle depth */
+    position: relative;
+}
+
+/* Sidebar Header (Actions) */
+.sidebar h3 {
+    font-size: 1.5rem;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    padding: 15px;
+    background-color: #333; /* Dark color for contrast */
+    color: #fff;
+    text-align: center;
+    border-radius: 8px; /* Rounded corners */
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2); /* Slight shadow for depth */
+}
+
+/* Sidebar Buttons */
+.sidebar .btn {
+    background-color: #0073e6; /* Vibrant blue button */
+    color: white;
+    padding: 15px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1rem;
+    text-align: center;
+    text-decoration: none;
+    text-transform: capitalize;
+    box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1); /* Adds depth */
+    transition: transform 0.2s, background-color 0.2s; /* Smooth animations */
+}
+
+/* Hover Effects for Buttons */
+.sidebar .btn:hover {
+    background-color: #005bb5; /* Darker blue for hover */
+    transform: translateY(-2px); /* Slightly lift button */
+    box-shadow: 0px 6px 8px rgba(0, 0, 0, 0.15); /* Enhanced shadow on hover */
+}
+
+/* Sidebar Hover Effect for Overall Area */
+.sidebar:hover {
+    background-color: #e0275c; /* Slightly darker pink when hovered */
+    transition: background-color 0.3s; /* Smooth color transition */
+}
+
+/* Main Content */
+.main-content {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px;
+}
+
+.table-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+}
+
+.table-btn {
+    color: white;
+    padding: 20px 40px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 1.5rem;
+    text-align: center;
+    box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+    width: 30%;
+    text-transform: uppercase;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 300px;
+}
+
+.table-btn:hover {
+    background-color: #388e3c;
+    box-shadow: 0px 6px 8px rgba(0, 0, 0, 0.15);
+}
+
+.customers {
+    background-color: #d9534f;
+}
+
+.accounts {
+    background-color: #f0ad4e;
+}
+
+.loans {
+    background-color: #E67E22;
+}
+
+.transactions {
+    background-color: #1ABC9C;
+}
+
+.transactionCards {
+    background-color: #9B59B6;
+}
+
+/* Footer */
+.footer {
+    grid-area: footer;
+    background-color: #333;
+    color: white;
+    text-align: center;
+    padding: 10px;
+    font-size: 0.9rem;
+    box-shadow: 0px -4px 6px rgba(0, 0, 0, 0.1);
+}
