@@ -40,8 +40,4 @@ def create_app():
     from .routes.loans import ln 
     app.register_blueprint(ln, url_prefix='/loans')
 
-    # Register blueprints for Account
-    from .routes.account import ap 
-    app.register_blueprint(ap, url_prefix='/account')
-
     return app

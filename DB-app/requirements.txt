@@ -7,4 +7,3 @@ marshmallow-sqlalchemy
 pyyaml
 python-dotenv
 
-

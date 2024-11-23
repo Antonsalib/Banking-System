@@ -7,14 +7,14 @@
     <title>Loans</title>
 </head>
 <body>
-    <h1>Customerss List</h1>
+    <h1>Loans List</h1>
     <a href="{{ url_for('loan.add_loan') }}">ADD</a>
         <br>
         <table>
             <thead>
                 <tr>
                     <th>Loan ID</th>
-                    <th>Customer ID</th>
+                    <th>Customer Name</th>
                     <th>Loan Amount</th>
                     <th>Interest Rate</th>
                     <th>Loan Status</th>
@@ -23,11 +23,11 @@
             <tbody>
                 {% for loan in loans %}
                 <tr>
-                    <td>{{ customer.loan_id }}</td>
-                    <td>{{ customer.customer_id }}</td>
-                    <td>{{ customer.loan_amount }}</td>
-                    <td>{{ customer.interest_rate }}</td>
-                    <td>{{ customer.loan_status }}</td>
+                    <td>{{ loan[0] }}</td> <!-- loan_id -->
+                    <td>{{ loan[4] }} {{ loan[5] }}</td> <!-- first_name + last_name -->
+                    <td>{{ loan[1] }}</td> <!-- loan_amount -->
+                    <td>{{ loan[2] }}</td> <!-- interest_rate -->
+                    <td>{{ loan[3] }}</td> <!-- loan_status -->
                 </tr>
                 {% else %}
                 <tr>

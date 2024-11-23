@@ -2,7 +2,7 @@ from flask import Blueprint, render_template, request, redirect, url_for
 from .. import db
 from ..models import Customer
 
-# Blueprint for customer routes
+# Blueprint for customer route
 bp = Blueprint('customer', __name__)
 
 @bp.route('/', methods=['GET'])

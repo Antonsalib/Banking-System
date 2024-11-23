@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<title>Add Transaction</title>
+</head>
+<body>
+	<h3>Add a New Transaction</h3>
+	<form action="{{ url_for('customer.add_customer') }}" method="POST">
+		<label>First Name</label>
+		<input type="text" name="first_name" placeholder="first name..." required/><br>
+		<label>Last Name</label>
+		<input type="text" name= "last_name" placeholder="last name..." required/><br>
+		<label>Email</label>
+		<input type="email" name="email" placeholder="email..." required/><br>
+		<label>Phone Number (no dashes)</label>
+		<input type="number" name="phone_number" placeholder="phone number.." required/><br>
+		<label>Address</label>
+		<input type="'text" name="address" placeholder="address.." required/><br>
+		<button type="submit">Add</button>
+	</form>
+</body>
+</html>
