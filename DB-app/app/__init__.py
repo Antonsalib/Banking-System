@@ -40,4 +40,14 @@ def create_app():
     from .routes.loans import ln 
     app.register_blueprint(ln, url_prefix='/loans')
 
+    # Add global context processor for customers
+    @app.context_processor
+    def inject_customers():
+        from .models import Customer  # Ensure Customer model is imported here
+        try:
+            customers = Customer.query.all()
+        except Exception as e:
+            customers = []  # Handle database connection errors gracefully
+        return dict(customers=customers)
+
     return app
