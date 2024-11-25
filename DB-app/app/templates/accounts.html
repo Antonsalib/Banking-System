@@ -33,7 +33,7 @@
                     <td>{{ account[0] }}</td> <!-- account_id -->
                     <td>{{ account[4] }} {{ account[5] }}</td> <!-- first_name + last_name -->
                     <td>${{ "%.2f" | format(account[1]) }}</td> <!-- balance -->
-                    <td>{{ "%.2f" | format(account[2]) }}%</td> <!-- account_status -->
+                    <td>{{ account[2] }}</td> <!-- account_status -->
                     <td>{{ account[3] }}</td> <!-- account_type -->
                 </tr>
                 {% else %}

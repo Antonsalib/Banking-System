@@ -75,7 +75,7 @@ class Account(db.Model):
     customer_id = db.Column(db.Integer, db.ForeignKey('Customers.customer_id'), nullable=False)
     balance = db.Column(db.Float, nullable=False)
     account_status = db.Column(db.Enum('Active', 'Inactive',), nullable=False)
-    account_type = db.Column(db.Enum('Chacking', 'Savings', 'Credit Card'), nullable=False)
+    account_type = db.Column(db.Enum('Checking', 'Savings', 'Credit Card'), nullable=False)
     
     def __init__(self, customer_id, balance, account_status, account_type):
         self.customer_id = customer_id

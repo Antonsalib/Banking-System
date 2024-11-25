@@ -36,6 +36,10 @@
                     <td>{{ customer.email }}</td>
                     <td>{{ customer.phone_number}}</td>
                     <td>{{ customer.address}}</td>
+                    <td class="btn btn-delete">
+                        <!-- Delete button -->
+                        <a href="{{ url_for('customer.delete_confirmation', customer_id=customer.customer_id) }}" class="btn-delete">Delete</a>
+                    </td>
                 </tr>
                 {% else %}
                 <tr>

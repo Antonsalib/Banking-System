@@ -9,10 +9,8 @@ bp = Blueprint('customer', __name__)
 def Customers():
     # Fetch all users from database
     customers = Customer.query.all()
-    if Customers:
-        return render_template('customers.html', customers=customers)
-    else:
-        return "No customers found"
+    return render_template('customers.html', customers=customers)
+
 
 @bp.route('/add', methods=['GET', 'POST'])
 def add_customer():
@@ -36,4 +34,21 @@ def add_customer():
 
         return redirect(url_for('customer.Customers'))
     return render_template('add_customer.html')
+
+@bp.route('/delete/confirm', methods=['GET', 'POST'])
+def delete_confirmation():
+    # Get customer ID from the query parameters
+    customer_id = request.args.get('customer_id')
+    customer = Customer.query.get_or_404(customer_id)
+
+    if request.method == 'POST':
+        # On confirmation, delete the customer
+        db.session.delete(customer)
+        db.session.commit()
+        return redirect(url_for('customer.Customers'))
+        
+
+    # Render confirmation page
+    return render_template('delete_customer.html', customer=customer)
+
 
