@@ -68,6 +68,26 @@ class TransactionSchema(ma.SQLAlchemyAutoSchema):
     class Meta:
         model = Transaction
 
+# Define the Account model
+class Account(db.Model):
+    __tablename__ = 'Accounts'
+    account_id = db.Column(db.Integer, primary_key=True, autoincrement=True)
+    customer_id = db.Column(db.Integer, db.ForeignKey('Customers.customer_id'), nullable=False)
+    balance = db.Column(db.Float, nullable=False)
+    account_status = db.Column(db.Enum('Active', 'Inactive',), nullable=False)
+    account_type = db.Column(db.Enum('Chacking', 'Savings', 'Credit Card'), nullable=False)
+    
+    def __init__(self, customer_id, balance, account_status, account_type):
+        self.customer_id = customer_id
+        self.balance = balance
+        self.account_status = account_status
+        self.account_type = account_type
+
+# Define the Marshmallow schema for Loan
+class AccountSchema(ma.SQLAlchemyAutoSchema):
+    class Meta:
+        model = Account
+
 
 # Initialize the schema
 customer_schema = CustomerSchema()
@@ -76,3 +96,5 @@ transaction_schema =  TransactionSchema()
 transactions_schema = TransactionSchema(many=True)
 loan_schema = LoanSchema()
 loans_schema = LoanSchema(many=True)
+account_schema = AccountSchema()
+accounts_schema = AccountSchema(many=True)

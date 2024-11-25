@@ -1,0 +1,48 @@
+<!-- users.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loans</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <header>
+        <h1>Account Management System</h1>
+    </header>
+    <nav>
+        <a href="{{ url_for('index') }}" class="btn">Home</a>
+        <a href="/customers" class="btn">Customers</a>
+    </nav>
+    <div class="container">
+        <a href="{{ url_for('account.add_account') }}" class="add-button">Add New Account</a>
+        <table>
+            <thead>
+                <tr>
+                    <th>Account ID</th>
+                    <th>Customer Name</th>
+                    <th>Balance</th>
+                    <th>Account Status</th>
+                    <th>Account Type</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for account in accounts %}
+                <tr>
+                    <td>{{ account[0] }}</td> <!-- account_id -->
+                    <td>{{ account[4] }} {{ account[5] }}</td> <!-- first_name + last_name -->
+                    <td>${{ "%.2f" | format(account[1]) }}</td> <!-- balance -->
+                    <td>{{ "%.2f" | format(account[2]) }}%</td> <!-- account_status -->
+                    <td>{{ account[3] }}</td> <!-- account_type -->
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="5" class="no-accounts">No accounts found</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>
