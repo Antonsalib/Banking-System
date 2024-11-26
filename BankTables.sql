@@ -16,7 +16,8 @@ CREATE TABLE Accounts(
     balance DECIMAL(15, 2) NOT NULL,
     account_status ENUM('Active', 'Inactive') NOT NULL,
     account_type ENUM('Checking', 'Savings', 'Credit Card') NOT NULL,
-    FOREIGN KEY (customer_id) REFERENCES Customers(customer_id)
+    CONSTRAINT fk_customer_id FOREIGN KEY (customer_id) REFERENCES Customers(customer_id)
+                            ON DELETE CASCADE
 );
 
 CREATE TABLE Transactions(
@@ -34,7 +35,8 @@ CREATE TABLE Loan(
     loan_amount DECIMAL(15,2) NOT NULL,
     interest_rate DECIMAL(5,2) NOT NULL,
     loan_status ENUM('Approved', 'Pending', 'Closed') NOT NULL,
-    FOREIGN KEY (customer_id) REFERENCES Customers(customer_id)
+    CONSTRAINT fk_customer1_id FOREIGN KEY (customer_id) REFERENCES Customers(customer_id)
+                        ON DELETE CASCADE
 );
 
 CREATE TABLE TransactionCard(

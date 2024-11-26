@@ -42,3 +42,5 @@ def add_account():
 
         return redirect(url_for('account.Accounts'))
     return render_template('add_account.html')
+
+
