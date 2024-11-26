@@ -43,10 +43,6 @@ def create_app():
     # Register blueprints for Account
     from .routes.accounts import an 
     app.register_blueprint(an, url_prefix='/accounts')
-
-    # Register blueprints for Account
-    from .routes.transactionCards import tc 
-    app.register_blueprint(tc, url_prefix='/transactionCards')
     
     # Add global context processor for customers
     @app.context_processor

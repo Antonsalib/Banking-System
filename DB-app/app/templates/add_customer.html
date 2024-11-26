@@ -7,16 +7,6 @@
     <link rel="stylesheet" href="{{ url_for('static', filename='add_style.css') }}">
 </head>
 <body>
-    <!-- Header Section -->
-    <header>
-        <h1>Customer Management System</h1>
-    </header>
-
-    <!-- Navigation Bar -->
-    <nav>
-        <a href="{{ url_for('index') }}" class="btn">Home</a>
-    </nav>
-
     <!-- Main Content -->
     <div class="container">
         <h1 class="cus">Add a New Customer</h1>
@@ -41,7 +31,10 @@
                 <label for="address">Address</label>
                 <input type="text" id="address" name="address" placeholder="Enter address..." required>
             </div>
-            <button type="submit" class="btn-submit">Add Customer</button>
+            <div class="button-action">
+                <a href="{{ url_for('customer.Customers') }}" class="btn-cancel">Cancel</a>
+                <button type="submit" class="btn-submit">Submit</button>
+            </div>
         </form>
     </div>
 </body>

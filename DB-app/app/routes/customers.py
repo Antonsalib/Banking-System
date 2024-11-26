@@ -51,4 +51,24 @@ def delete_confirmation():
     # Render confirmation page
     return render_template('delete_customer.html', customer=customer)
 
+@bp.route('/update/<int:customer_id>', methods=['GET', 'POST'])
+def update_customer(customer_id):
+    # Fetch the customer from the database
+    customer = Customer.query.get_or_404(customer_id)
+
+    if request.method == 'POST':
+        # Get updated details from the form
+        userDetails = request.form
+        customer.first_name = userDetails['first_name']
+        customer.last_name = userDetails['last_name']
+        customer.email = userDetails['email']
+        customer.phone_number = userDetails['phone_number']
+        customer.address = userDetails['address']
+        
+        # Commit the changes to the database
+        db.session.commit()
+        return redirect(url_for('customer.Customers'))
+
+    # Render a template to show the form with current customer details
+    return render_template('update_customer.html', customer=customer)
 
