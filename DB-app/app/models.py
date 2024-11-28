@@ -35,6 +35,9 @@ class Loan(db.Model):
     loan_amount = db.Column(db.Float, nullable=False)
     interest_rate = db.Column(db.Float, nullable=False)
     loan_status = db.Column(db.Enum('Approved', 'Pending', 'Closed'), nullable=False)
+
+    # Relationship with Customer
+    customer = db.relationship('Customer', backref='loans')
     
     def __init__(self, customer_id, loan_amount, interest_rate, loan_status):
         self.customer_id = customer_id
@@ -73,9 +76,12 @@ class Account(db.Model):
     __tablename__ = 'Accounts'
     account_id = db.Column(db.Integer, primary_key=True, autoincrement=True)
     customer_id = db.Column(db.Integer, db.ForeignKey('Customers.customer_id'), nullable=False)
-    balance = db.Column(db.Float, nullable=False)
+    balance = db.Column(db.Integer, nullable=False)
     account_status = db.Column(db.Enum('Active', 'Inactive',), nullable=False)
     account_type = db.Column(db.Enum('Checking', 'Savings', 'Credit Card'), nullable=False)
+
+    # Relationship with Customer
+    customer = db.relationship('Customer', backref='accounts')
     
     def __init__(self, customer_id, balance, account_status, account_type):
         self.customer_id = customer_id
@@ -88,6 +94,21 @@ class AccountSchema(ma.SQLAlchemyAutoSchema):
     class Meta:
         model = Account
 
+# Define the Transaction Card model
+class TransactionCard(db.Model):
+    __tablename__ = 'TransactionCard'
+    transaction_card_id = db.Column(db.Integer, primary_key=True, autoincrement=True)
+    transaction_id = db.Column(db.Integer, db.ForeignKey('Transactions.transaction_id'), nullable=False)
+    card_type = db.Column(db.Enum('Debit Card', 'Check', 'Credit Card'), nullable=False)
+    
+    def __init__(self, transaction_id, card_type):
+        self.card_type = card_type
+        self.transaction_id = transaction_id
+
+# Define the Marshmallow schema for Loan
+class TransactionCardSchema(ma.SQLAlchemyAutoSchema):
+    class Meta:
+        model = TransactionCard
 
 # Initialize the schema
 customer_schema = CustomerSchema()
@@ -98,3 +119,5 @@ loan_schema = LoanSchema()
 loans_schema = LoanSchema(many=True)
 account_schema = AccountSchema()
 accounts_schema = AccountSchema(many=True)
+transaction_card_schema = TransactionCardSchema()
+transaction_cards_schema = TransactionCardSchema(many=True)

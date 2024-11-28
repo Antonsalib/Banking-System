@@ -4,6 +4,7 @@ from flask_sqlalchemy import SQLAlchemy
 from flask_marshmallow import Marshmallow
 import urllib.parse
 import yaml
+import os
 
 # Initialize SQLAlchemy and Marshmallow
 db = SQLAlchemy()
@@ -11,6 +12,9 @@ ma = Marshmallow()
 
 def create_app():
     app = Flask(__name__)
+
+    # Secret key for flash message
+    app.secret_key = os.urandom(26)
 
     # Load database configuration from YAML
     db_config = yaml.safe_load(open('db.yaml'))
@@ -43,6 +47,11 @@ def create_app():
     # Register blueprints for Account
     from .routes.accounts import an 
     app.register_blueprint(an, url_prefix='/accounts')
+
+    # Register blueprints for Transaction Card
+    from .routes.transactionCards import tc 
+    app.register_blueprint(tc, url_prefix='/transactionCards')
+    
     
     # Add global context processor for customers
     @app.context_processor

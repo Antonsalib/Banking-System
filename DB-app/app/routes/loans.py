@@ -1,4 +1,4 @@
-from flask import Blueprint, render_template, request, redirect, url_for
+from flask import Blueprint, render_template, request, redirect, url_for, flash
 from .. import db
 from ..models import Loan, Customer
 
@@ -17,10 +17,8 @@ def Loans():
         Customer.last_name.label('last_name')
     ).join(Customer, Loan.customer_id == Customer.customer_id).all()
 
-    if loans:
-        return render_template('loans.html', loans=loans)
-    else:
-        return "No loans found"
+    return render_template('loans.html', loans=loans)
+    
 
 @ln.route('/add', methods=['GET', 'POST'])
 def add_loan():
@@ -30,6 +28,13 @@ def add_loan():
         loan_amount = userDetails['loan_amount']
         interest_rate = userDetails['interest_rate']
         loan_status = userDetails['loan_status']
+
+        # Check if customer_id exists in the Customer table
+        customer = Customer.query.get(customer_id)
+        if not customer:
+            # Flash an error message if the customer_id doesn't exist
+            flash(f"Customer with ID {customer_id} does not exist. Please check and try again.", "error")
+            return redirect(url_for('loan.add_loan'))
         
         # Creating new loan object using SQLAlchemy
         new_loan = Loan( 
@@ -42,3 +47,18 @@ def add_loan():
 
         return redirect(url_for('loan.Loans'))
     return render_template('add_loan.html')
+
+@ln.route('/delete/confirm', methods=['GET', 'POST'])
+def delete_confirmation():
+    # Get account ID from the query parameters
+    loan_id = request.args.get('loan_id')
+    loan = Loan.query.get_or_404(loan_id)
+
+    if request.method == 'POST':
+        # On confirmation, delete the account
+        db.session.delete(loan)
+        db.session.commit()
+        return redirect(url_for('loan.Loans'))
+        
+    # Render confirmation page
+    return render_template('delete_loan.html', loan=loan)

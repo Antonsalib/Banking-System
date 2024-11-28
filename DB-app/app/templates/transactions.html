@@ -5,16 +5,28 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Transactions</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
 </head>
 <body>
-    <h1>Transaction List</h1>
-    <a href="{{ url_for('transaction.add_transaction') }}">ADD</a>
+    <header>
+        <h1>Transaction Management System</h1>
+    </header>
+    <nav>
+        <a href="{{ url_for('index') }}" class="'btn">Home</a>
+        <a href="/customers" class="btn">Customers</a>
+        <a href="/accounts" class="btn">Accounts</a>
+        <a href="/loans" class="btn">Loans</a>
+        <a href="/transactions" class="btn">Transactions</a>
+        <a href="" class="btn">Transaction Cards</a>
+    </nav>
+    <div class="container">
+        <a href="{{ url_for('transaction.add_transaction') }}" class="add-button">Add New Transaction</a>
         <br>
         <table>
             <thead>
                 <tr>
                     <th>Transaction ID</th>
-                    <th>Account ID</th>
+                    <th>Customer Name</th>
                     <th>Amount</th>
                     <th>Date</th>
                     <th>Type</th>
@@ -24,7 +36,7 @@
                 {% for transaction in transactions %}
                 <tr>
                     <td>{{ transaction.transaction_id }}</td>
-                    <td>{{ transaction.account_id }}</td>
+                    <td>{{ transaction.first_name }} {{ transaction.last_name }}</td>
                     <td>{{ transaction.amount }}</td>
                     <td>{{ transaction.transaction_date }}</td>
                     <td>{{ transaction.transaction_type }}</td>
@@ -36,5 +48,6 @@
                 {% endfor %}
             </tbody>
         </table>
+    </div>
 </body>
 </html>

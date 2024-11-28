@@ -1,4 +1,4 @@
-from flask import Blueprint, render_template, request, redirect, url_for
+from flask import Blueprint, render_template, request, redirect, url_for, flash
 from .. import db
 from ..models import Account, Customer
 
@@ -17,10 +17,9 @@ def Accounts():
         Customer.last_name.label('last_name')
     ).join(Customer, Account.customer_id == Customer.customer_id).all()
 
-    if accounts:
-        return render_template('accounts.html', accounts=accounts)
-    else:
-        return "No accounts found"
+
+    return render_template('accounts.html', accounts=accounts)
+
 
 @an.route('/add', methods=['GET', 'POST'])
 def add_account():
@@ -30,6 +29,13 @@ def add_account():
         balance = userDetails['balance']
         account_status = userDetails['account_status']
         account_type = userDetails['account_type']
+
+         # Check if customer_id exists in the Customer table
+        customer = Customer.query.get(customer_id)
+        if not customer:
+            # Flash an error message if the customer_id doesn't exist
+            flash(f"Customer with ID {customer_id} does not exist. Please check and try again.", "error")
+            return redirect(url_for('account.add_account'))
         
         # Creating new account object using SQLAlchemy
         new_account = Account( 
@@ -44,3 +50,17 @@ def add_account():
     return render_template('add_account.html')
 
 
+@an.route('/delete/confirm', methods=['GET', 'POST'])
+def delete_confirmation():
+    # Get account ID from the query parameters
+    account_id = request.args.get('account_id')
+    account = Account.query.get_or_404(account_id)
+
+    if request.method == 'POST':
+        # On confirmation, delete the account
+        db.session.delete(account)
+        db.session.commit()
+        return redirect(url_for('account.Accounts'))
+        
+    # Render confirmation page
+    return render_template('delete_account.html', account=account)

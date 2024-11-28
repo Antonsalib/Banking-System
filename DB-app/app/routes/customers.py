@@ -5,11 +5,23 @@ from ..models import Customer
 # Blueprint for customer route
 bp = Blueprint('customer', __name__)
 
-@bp.route('/', methods=['GET'])
+@bp.route('/', methods=['GET', 'POST'])
 def Customers():
-    # Fetch all users from database
-    customers = Customer.query.all()
-    return render_template('customers.html', customers=customers)
+    # Get the search query from the form or query parameters
+    search_query = request.args.get('search', '').strip()
+
+    if search_query:
+        # Filter customers by the search query (e.g., first name, last name, or email)
+        customers = Customer.query.filter(
+            (Customer.first_name.ilike(f'%{search_query}%')) |
+            (Customer.last_name.ilike(f'%{search_query}%')) |
+            (Customer.email.ilike(f'%{search_query}%'))
+        ).all()
+    else:
+        # Fetch all customers if no search query is provided
+        customers = Customer.query.all()
+
+    return render_template('customers.html', customers=customers, search_query=search_query)
 
 
 @bp.route('/add', methods=['GET', 'POST'])
@@ -47,7 +59,6 @@ def delete_confirmation():
         db.session.commit()
         return redirect(url_for('customer.Customers'))
         
-
     # Render confirmation page
     return render_template('delete_customer.html', customer=customer)
 

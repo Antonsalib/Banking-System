@@ -39,7 +39,7 @@ body {
 
 /* Sidebar */
 .sidebar {
-    background-color: beige; /* Bright and bold color for the sidebar */
+    background-color: #cb244f;
     padding: 20px;
     display: flex;
     flex-direction: column;
@@ -63,24 +63,9 @@ body {
     box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2); /* Slight shadow for depth */
 }
 
-/* Sidebar Buttons */
-.sidebar .btn {
-    background-color: #0073e6; /* Vibrant blue button */
-    color: white;
-    padding: 15px;
-    border: none;
-    border-radius: 5px;
-    cursor: pointer;
-    font-size: 1rem;
-    text-align: center;
-    text-decoration: none;
-    text-transform: capitalize;
-    box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1); /* Adds depth */
-    transition: transform 0.2s, background-color 0.2s; /* Smooth animations */
-}
 
 /* Hover Effects for Buttons */
-.sidebar .btn:hover {
+.sidebar .dropbtn:hover {
     background-color: #005bb5; /* Darker blue for hover */
     transform: translateY(-2px); /* Slightly lift button */
     box-shadow: 0px 6px 8px rgba(0, 0, 0, 0.15); /* Enhanced shadow on hover */
@@ -121,7 +106,7 @@ body {
   min-width: 160px;
   box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
   z-index: 1;
-  left: 5%;
+  left: 5%; 
 }
 
 /* Links inside the dropdown */
@@ -139,10 +124,41 @@ body {
 }
 
 /* Show the dropdown menu on hover */
-.dropdown:hover .dropdown-content {display: block;}
+/*.dropdown:hover .dropdown-content {display: block;}*/
 
 /* Change the background color of the dropdown button when the dropdown content is shown */
-.dropdown:hover .dropbtn {background-color: #3e8e41;}
+.dropdown .dropbtn:active {background-color: #3e8e41;}
+
+.in-submit {
+    display: none; 
+    position: absolute; 
+    background-color: white; 
+    min-width: 200px; 
+    box-shadow: 0px 8px 16px rgba(0, 0, 0, 0.2); 
+    border-radius: 5px; 
+    padding: 10px;
+    z-index: 1;
+    left: 2%;   /* center the form */
+}
+
+.search-input {
+    width: 100%; 
+    padding: 8px; 
+    margin-bottom: 10px; 
+    border: 1px solid #ccc; 
+    border-radius: 5px;
+}
+
+
+.btn-submit {
+    background-color: #0073e6; 
+    color: white; 
+    padding: 8px 12px; 
+    border: none; 
+    border-radius: 5px; 
+    cursor: pointer; 
+    text-transform: uppercase;
+}
 /* Main Content */
 .main-content {
     flex: 1;

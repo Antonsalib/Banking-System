@@ -61,9 +61,38 @@ nav a:hover {
     border-radius: 5px;
 }
 
-.add-button:hover {
-    background-color: #45a049;
+.in-submit {
+    display: inline-flex; /* Align items horizontally */
+    margin-bottom: -20px;
+    margin-left: 360px;
+    align-items: center; /* Ensure vertical alignment */
 }
+
+.search-input {
+    flex-grow: 1; /* Allow input to adapt to available space */
+    padding: 10px; 
+    margin-right: 10px; /* Add spacing between input and button */
+    border: 1px solid #ccc; 
+    border-radius: 5px;
+    width: 300px;
+}
+
+.btn-submit {
+    background-color: #0073e6; 
+    color: white; 
+    padding: 8px 12px; 
+    border: none; 
+    border-radius: 5px; 
+    cursor: pointer; 
+    text-transform: uppercase;
+    margin-left: -10px;
+}
+
+.add-button:hover, .btn-submit:hover {
+    transform: translateY(-2px); /* Slightly lift button */
+    background-color: #005bb5; /* Darker blue for hover */
+}
+
 
 /* General button styles */
 .btn {

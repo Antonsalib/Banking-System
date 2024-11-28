@@ -21,6 +21,12 @@
     </nav>
     <div class="container">
         <a href="{{ url_for('customer.add_customer') }}" class="add-button">Add New Customer</a>
+        <div class= "in-submit">
+            <form action="{{ url_for('customer.Customers') }}" method="GET">
+                <input type="text" name="search" placeholder="Search customers..." class="search-input">
+                <button type="submit" class="btn-submit">Submit</button>     
+            </form>
+        </div>
         <table>
             <thead>
                 <tr>
@@ -41,8 +47,8 @@
                     <td>{{ customer.email }}</td>
                     <td>{{ customer.phone_number}}</td>
                     <td>{{ customer.address}}</td>
+                    <!-- Delete button -->
                     <td class="btn btn-delete">
-                        <!-- Delete button -->
                         <a href="{{ url_for('customer.delete_confirmation', customer_id=customer.customer_id) }}" class="btn-delete">Delete</a>
                         <a href="{{ url_for('customer.update_customer', customer_id=customer.customer_id) }}" class="btn-delete">Update</a>
                     </td>

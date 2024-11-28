@@ -26,7 +26,8 @@ CREATE TABLE Transactions(
     amount FLOAT NOT NULL,
     transaction_date DATE NOT NULL,
     transaction_type ENUM('Debit', 'Credit', 'Check') NOT NULL,
-    FOREIGN KEY (account_id) REFERENCES Accounts(account_id)
+    CONSTRAINT fk_account_id FOREIGN KEY (account_id) REFERENCES Accounts(account_id)
+                            ON DELETE CASCADE
 );
 
 CREATE TABLE Loan(
@@ -40,8 +41,9 @@ CREATE TABLE Loan(
 );
 
 CREATE TABLE TransactionCard(
-    transaction_card_id INT PRIMARY KEY,
+    transaction_card_id INT PRIMARY KEY AUTO_INCREMENT,
     transaction_id INT NOT NULL,
     card_type ENUM('Credit Card', 'Debit Card', 'Check') NOT NULL,
-    FOREIGN KEY (transaction_id) REFERENCES Transactions(transaction_id)
+    CONSTRAINT fk_transaction_id FOREIGN KEY (transaction_id) REFERENCES Transactions(transaction_id)
+                        ON DELETE CASCADE
 );
