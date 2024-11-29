@@ -82,3 +82,18 @@ def add_transaction():
         return redirect(url_for('transaction.transactions'))
 
     return render_template('add_transaction.html')
+
+@tp.route('/delete/confirm', methods=['GET', 'POST'])
+def delete_confirmation():
+    # Get account ID from the query parameters
+    transaction_id = request.args.get('transaction_id')
+    transaction = Transaction.query.get_or_404(transaction_id)
+
+    if request.method == 'POST':
+        # On confirmation, delete the account
+        db.session.delete(transaction)
+        db.session.commit()
+        return redirect(url_for('transaction.transactions'))
+        
+    # Render confirmation page
+    return render_template('delete_transaction.html', transaction=transaction)

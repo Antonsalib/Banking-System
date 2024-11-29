@@ -9,7 +9,18 @@
 <body>
 
     <!-- Main Content -->
-    <div class="container">
+    <div class="container loan">
+		<!-- Flash Messages -->
+		{% with messages = get_flashed_messages(with_categories=True) %}
+			{% if messages %}
+				<div class="flash-messages">
+					{% for category, message in messages %}
+						<div class="alert {{ category }}">{{ message }}</div>
+					{% endfor %}
+				</div>
+			{% endif %}
+		{% endwith %}
+        <!-- Transaction Form -->
         <h1 class="cus">Add a New Transaction</h1>
         <form action="{{ url_for('transaction.add_transaction') }}" method="POST" class="form">
             <div class="form-group">
