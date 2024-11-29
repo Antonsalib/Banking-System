@@ -1,23 +1,24 @@
-from flask import Blueprint, render_template, request, redirect, url_for
+from flask import Blueprint, render_template, request, redirect, url_for, flash
 from .. import db
-from ..models import Transaction, Account, Customer
+from ..models import Transaction, Account
+from decimal import Decimal
 
 # Blueprint for transaction route
 tp = Blueprint('transaction', __name__)
 
 @tp.route('/', methods=['GET'])
-def Transactions():
-    # Fetch all users from database
-    # Fetch accounts with customer details using a join
+def transactions():
+    # Fetch transactions with account and customer details
     transactions = db.session.query(
         Transaction.transaction_id.label('transaction_id'),
+        Transaction.related_account_id.label('related_account_id'),
         Transaction.amount.label('amount'),
         Transaction.transaction_date.label('transaction_date'),
         Transaction.transaction_type.label('transaction_type'),
-        Customer.first_name.label('first_name'),
-        Customer.last_name.label('last_name')
-    ).join(Account, Transaction.account_id == Account.account_id) \
-    .join(Customer, Account.customer_id == Customer.customer_id).all()
+        Account.account_type.label('account_type'),
+        Account.account_id.label('account_id')
+    
+    ).join(Account, Transaction.account_id == Account.account_id).all()
    
     return render_template('transactions.html', transactions=transactions)
 
@@ -26,19 +27,58 @@ def add_transaction():
     if request.method == 'POST':
         userDetails = request.form
         account_id = userDetails['account_id']
+        related_account_id = userDetails.get('related_account_id')  # May be null
         amount = userDetails['amount']
         transaction_date = userDetails['transaction_date']
         transaction_type = userDetails['transaction_type']
-        
-        # Creating new user object using SQLAlchemy
-        new_customer = Transaction(
-            account_id=account_id, 
+
+        # Convert empty string to None
+        if not related_account_id:
+            related_account_id = None
+
+        # Ensure `amount` is converted to Decimal
+        try:
+            amount = Decimal(amount)  # Converts string input to Decimal
+        except (ValueError, TypeError):
+            flash('Invalid amount. Please enter a valid number.')
+            return redirect(url_for('transaction.add_transaction'))
+
+        # Fetch account to ensure it exists
+        account = Account.query.get(account_id)
+        if not account:
+            flash('Account not found.')
+            return redirect(url_for('transaction.add_transaction'))
+
+        # Check account status
+        if account.account_status == 'Inactive':
+            flash('Transaction not allowed on an inactive account.')
+            return redirect(url_for('transaction.add_transaction'))
+
+        # Ensure sufficient funds for specific transactions
+        if transaction_type in ('Withdrawal', 'Payment', 'Transfer', 'Purchase'):
+            # Check if the transaction exceeds the credit card limit
+            if account.account_type == 'Credit Card':
+                if account.balance + amount > 10000:    # Credit card balance cannot exceed $10,000
+                    flash('Transaction denied. Credit card balance cannot exceed $10,000.')
+                    return redirect(url_for('transaction.add_transaction'))
+                
+            else:
+                # Check if there are sufficient funds in non-credit accounts
+                if account.balance < amount:
+                    flash('Insufficient funds for transaction.')
+                    return redirect(url_for('transaction.add_transaction'))
+
+        # Add transaction
+        new_transaction = Transaction(
+            account_id=account_id,
+            related_account_id=related_account_id,
             amount=amount,
             transaction_date=transaction_date,
-            transaction_type=transaction_type)
-        db.session.add(new_customer)
+            transaction_type=transaction_type
+        )
+        db.session.add(new_transaction)
         db.session.commit()
 
-        return redirect(url_for('transaction.Transactions'))
-    return render_template('add_transaction.html')
+        return redirect(url_for('transaction.transactions'))
 
+    return render_template('add_transaction.html')

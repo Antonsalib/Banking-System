@@ -26,7 +26,9 @@
             <thead>
                 <tr>
                     <th>Transaction ID</th>
-                    <th>Customer Name</th>
+                    <th>Account ID</th>
+                    <th>Related Account ID</th>
+                    <th>Account Type</th>
                     <th>Amount</th>
                     <th>Date</th>
                     <th>Type</th>
@@ -36,14 +38,16 @@
                 {% for transaction in transactions %}
                 <tr>
                     <td>{{ transaction.transaction_id }}</td>
-                    <td>{{ transaction.first_name }} {{ transaction.last_name }}</td>
+                    <td>{{ transaction.account_id }}</td>
+                    <td>{{ transaction.related_account_id }}</td>
+                    <td>{{ transaction.account_type }}</td>
                     <td>{{ transaction.amount }}</td>
                     <td>{{ transaction.transaction_date }}</td>
                     <td>{{ transaction.transaction_type }}</td>
                 </tr>
                 {% else %}
                 <tr>
-                    <td colspan="6">No transactions found</td>
+                    <td colspan="7">No transactions found</td>
                 </tr>
                 {% endfor %}
             </tbody>

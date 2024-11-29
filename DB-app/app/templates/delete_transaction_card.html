@@ -14,10 +14,10 @@
                 <span>&#x274C;</span>
             </div>
             <h2>Are you sure?</h2>
-            <p>Do you really want to delete <strong>{{ transaction_card.transaction_card_id }}</strong>? This process cannot be undone.</p>
+            <p>Do you really want to delete <strong>{{ transactionCard.transaction_card_id }}</strong>? This process cannot be undone.</p>
             <div class="modal-actions">
                 <a href="{{ url_for('transactionCard.TransactionCards') }}" class="btn-cancel">Cancel</a>
-                <form action="{{ url_for('transactionCard.delete_confirmation') }}?transaction_card_id={{ transaction_card.transaction_card_id }}" method="POST" class="inline-form">
+                <form action="{{ url_for('transactionCard.delete_confirmation') }}?transaction_card_id={{ transactionCard.transaction_card_id }}" method="POST" class="inline-form">
                     <button type="submit" class="btn-delete">Delete</button>
                 </form>
             </div>

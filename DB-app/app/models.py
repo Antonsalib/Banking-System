@@ -51,26 +51,6 @@ class LoanSchema(ma.SQLAlchemyAutoSchema):
         model = Loan
 
 
-# Define the Transaction model
-class Transaction(db.Model):
-    __tablename__ = 'Transactions'
-    transaction_id = db.Column(db.Integer, primary_key=True, autoincrement=True)
-    account_id = db.Column(db.Integer, db.ForeignKey('Customers.customer_id'), nullable=False)
-    amount = db.Column(db.Float, nullable=False)
-    transaction_date = db.Column(db.Date, nullable=False)
-    transaction_type = db.Column(db.Enum('Debit', 'Credit', 'Check'), nullable=False)
-
-    def __init__(self, account_id, amount, transaction_date, transaction_type):
-        self.account_id = account_id
-        self.amount = amount
-        self.transaction_date = transaction_date
-        self.transaction_type = transaction_type
-    
-# Define the Marshmallow schema for Transaction
-class TransactionSchema(ma.SQLAlchemyAutoSchema):
-    class Meta:
-        model = Transaction
-
 # Define the Account model
 class Account(db.Model):
     __tablename__ = 'Accounts'
@@ -93,6 +73,32 @@ class Account(db.Model):
 class AccountSchema(ma.SQLAlchemyAutoSchema):
     class Meta:
         model = Account
+
+# Define the Transaction model
+class Transaction(db.Model):
+    __tablename__ = 'Transactions'
+    transaction_id = db.Column(db.Integer, primary_key=True, autoincrement=True)
+    account_id = db.Column(db.Integer, db.ForeignKey('Accounts.account_id'), nullable=False)
+    related_account_id = db.Column(db.Integer, db.ForeignKey('Accounts.account_id'), nullable=True)
+    amount = db.Column(db.Integer, nullable=False)
+    transaction_date = db.Column(db.Date, nullable=False)
+    transaction_type = db.Column(db.Enum('Withdrawal', 'Deposit', 'Payment', 'Transfer', 'Purchase'), nullable=False)
+
+    # Relationship with Account
+    #account = db.relationship('Account', backref='transactions')
+
+    def __init__(self, account_id, amount, transaction_date, transaction_type, related_account_id=None):
+        self.account_id = account_id
+        self.amount = amount
+        self.transaction_date = transaction_date
+        self.transaction_type = transaction_type
+        self.related_account_id = related_account_id
+
+    
+# Define the Marshmallow schema for Transaction
+class TransactionSchema(ma.SQLAlchemyAutoSchema):
+    class Meta:
+        model = Transaction
 
 # Define the Transaction Card model
 class TransactionCard(db.Model):

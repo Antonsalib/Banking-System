@@ -46,4 +46,4 @@ def delete_confirmation():
         return redirect(url_for('transactionCard.TransactionCards'))
 
     # Render confirmation page
-    return render_template('delete_transaction_card.html', transaction_card=transactionCard)
+    return render_template('delete_transaction_card.html', transactionCard=transactionCard)
