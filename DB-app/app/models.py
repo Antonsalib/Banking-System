@@ -32,8 +32,8 @@ class Loan(db.Model):
     __tablename__ = 'Loan'
     loan_id = db.Column(db.Integer, primary_key=True, autoincrement=True)
     customer_id = db.Column(db.Integer, db.ForeignKey('Customers.customer_id'), nullable=False)
-    loan_amount = db.Column(db.Float, nullable=False)
-    interest_rate = db.Column(db.Float, nullable=False)
+    loan_amount = db.Column(db.Integer, nullable=False)
+    interest_rate = db.Column(db.Integer, nullable=False)
     loan_status = db.Column(db.Enum('Approved', 'Pending', 'Closed'), nullable=False)
 
     # Relationship with Customer

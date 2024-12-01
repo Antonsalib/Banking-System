@@ -14,7 +14,8 @@ def Accounts():
         Account.account_status.label('account_status'),
         Account.account_type.label('account_type'),
         Customer.first_name.label('first_name'),
-        Customer.last_name.label('last_name')
+        Customer.last_name.label('last_name'),
+        Customer.customer_id.label('customer_id')
     ).join(Customer, Account.customer_id == Customer.customer_id).all()
 
 

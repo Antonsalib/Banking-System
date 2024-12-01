@@ -25,7 +25,9 @@
                 <tr>
                     <th>Transaction Card ID</th>
                     <th>Transaction ID</th>
-                    <th>Card Types</th>
+                    <th>Card Type</th>
+                    <th>Amount</th>
+                    <th>Transaction Type</th>
                 </tr>
             </thead>
             <tbody>
@@ -34,6 +36,8 @@
                     <td>{{ transaction_card.transaction_card_id }}</td>
                     <td>{{ transaction_card.transaction_id }}</td>
                     <td>{{ transaction_card.card_type }}</td>
+                    <td>{{ transaction_card.amount }}</td>
+                    <td>{{ transaction_card.transaction_type }}</td>
                     <td class="btn btn-delete">
                         <!-- Delete button -->
                         <a href="{{ url_for('transactionCard.delete_confirmation', transaction_card_id=transaction_card.transaction_card_id) }}" class="btn-delete">Delete</a>

@@ -103,10 +103,11 @@ body {
   display: none;
   position: absolute;
   background-color: #2c3e50;
-  min-width: 160px;
+  min-width: 195px;     /* Increase the minimum width */
   box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
   z-index: 1;
-  left: 5%; 
+  left: 50%;
+  transform: translateX(-50%); /* Shift back by half the dropdown's width */ 
 }
 
 /* Links inside the dropdown */
@@ -127,7 +128,7 @@ body {
 /*.dropdown:hover .dropdown-content {display: block;}*/
 
 /* Change the background color of the dropdown button when the dropdown content is shown */
-.dropdown .dropbtn:active {background-color: #3e8e41;}
+/*.dropdown .dropbtn:active {background-color: #3e8e41;}*/
 
 .in-submit {
     display: none; 

@@ -14,7 +14,8 @@ def Loans():
         Loan.interest_rate.label('interest_rate'),
         Loan.loan_status.label('loan_status'),
         Customer.first_name.label('first_name'),
-        Customer.last_name.label('last_name')
+        Customer.last_name.label('last_name'),
+        Customer.customer_id.label('customer_id')
     ).join(Customer, Loan.customer_id == Customer.customer_id).all()
 
     return render_template('loans.html', loans=loans)
