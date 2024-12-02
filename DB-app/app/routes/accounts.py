@@ -65,3 +65,23 @@ def delete_confirmation():
         
     # Render confirmation page
     return render_template('delete_account.html', account=account)
+
+@an.route('/update/<int:account_id>', methods=['GET', 'POST'])
+def update_account(account_id):
+    # Fetch the account from the database
+    account = Account.query.get_or_404(account_id)
+
+    if request.method == 'POST':
+        # Get updated details from the form
+        userDetails = request.form
+        account.customer_id = userDetails['customer_id']
+        account.balance = userDetails['balance']
+        account.account_status = userDetails['account_status']
+        account.account_type = userDetails['account_type']
+        
+        # Commit the changes to the database
+        db.session.commit()
+        return redirect(url_for('account.Accounts'))
+
+    # Render a template to show the form with current loan details
+    return render_template('update_account.html', account=account)

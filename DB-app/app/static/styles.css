@@ -39,15 +39,29 @@ nav a:hover {
     border-radius: 5px;
 }
 
-/* Container */
+/* Customer Page Container */
 .container {
-    max-width: 1200px;
-    margin: 20px auto;
+    max-width: 1200px; /* Wider width for tables */
+    margin: 20px auto; /* Center container */
     padding: 15px;
     background-color: white;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
     border-radius: 8px;
 }
+
+/* Flash Messages for the Customer Page */
+.flash-messages {
+    margin-bottom: 15px; /* Spacing below flash messages */
+    padding: 10px;
+    background-color: #ffcccc; /* Light red background for error messages */
+    color: #990000; /* Dark red text for error messages */
+    border-radius: 5px;
+    border: 1px solid #ff4d4d; /* Border matches background tone */
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); /* Slight shadow for visibility */
+    text-align: center;
+    font-size: 0.9rem;
+}
+
 
 /* Add Button */
 .add-button {

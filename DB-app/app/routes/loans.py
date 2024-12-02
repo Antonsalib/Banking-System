@@ -63,3 +63,24 @@ def delete_confirmation():
         
     # Render confirmation page
     return render_template('delete_loan.html', loan=loan)
+
+@ln.route('/update/<int:loan_id>', methods=['GET', 'POST'])
+def update_loan(loan_id):
+    # Fetch the loan from the database
+    loan = Loan.query.get_or_404(loan_id)
+
+    if request.method == 'POST':
+        # Get updated details from the form
+        userDetails = request.form
+        loan.customer_id = userDetails['customer_id']
+        loan.loan_amount= userDetails['loan_amount']
+        loan.interest_rate = userDetails['interest_rate']
+        loan.loan_status = userDetails['loan_status']
+        
+        # Commit the changes to the database
+        db.session.commit()
+        return redirect(url_for('loan.Loans'))
+
+    # Render a template to show the form with current loan details
+    return render_template('update_loan.html', loan=loan)
+

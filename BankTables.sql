@@ -17,7 +17,7 @@ CREATE TABLE Accounts(
     account_status ENUM('Active', 'Inactive') NOT NULL,
     account_type ENUM('Checking', 'Savings', 'Credit Card') NOT NULL,
     CONSTRAINT fk_customer_id FOREIGN KEY (customer_id) REFERENCES Customers(customer_id)
-                            ON DELETE CASCADE
+                            ON DELETE RESTRICT
 );
 
 CREATE TABLE Transactions(

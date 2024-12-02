@@ -39,12 +39,12 @@ def add_transaction():
             flash(f"Account with ID {account_id} does not exist. Please check and try again.", "error")
             return redirect(url_for('transaction.add_transaction'))
         
-        # Check if related_account_id exists in the Account table
-        account = Account.query.get(related_account_id)
-        if not account:
-            # Flash an error message if the customer_id doesn't exist
-            flash(f"Account with ID {related_account_id} does not exist. Please check and try again.", "error")
-            return redirect(url_for('transaction.add_transaction'))
+        # Validate `related_account_id` only if provided
+        if related_account_id:
+            related_account = Account.query.get(related_account_id)
+            if not related_account:
+                flash(f"Related account with ID {related_account_id} does not exist. Please check and try again.", "error")
+                return redirect(url_for('transaction.add_transaction'))
 
         # Convert empty string to None
         if not related_account_id:
@@ -55,12 +55,6 @@ def add_transaction():
             amount = Decimal(amount)  # Converts string input to Decimal
         except (ValueError, TypeError):
             flash('Invalid amount. Please enter a valid number.')
-            return redirect(url_for('transaction.add_transaction'))
-
-        # Fetch account to ensure it exists
-        account = Account.query.get(account_id)
-        if not account:
-            flash('Account not found.')
             return redirect(url_for('transaction.add_transaction'))
 
         # Check account status

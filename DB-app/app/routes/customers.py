@@ -1,6 +1,6 @@
-from flask import Blueprint, render_template, request, redirect, url_for
+from flask import Blueprint, render_template, request, redirect, url_for, flash
 from .. import db
-from ..models import Customer
+from ..models import Customer, Loan, Account
 
 # Blueprint for customer route
 bp = Blueprint('customer', __name__)
@@ -52,6 +52,33 @@ def delete_confirmation():
     # Get customer ID from the query parameters
     customer_id = request.args.get('customer_id')
     customer = Customer.query.get_or_404(customer_id)
+
+    # Check for associated loans
+    associated_loans = Loan.query.filter_by(customer_id=customer_id).all()
+    if associated_loans:
+        # Separate closed loans
+        closed_loans = [loan for loan in associated_loans if loan.loan_status == 'Closed']
+        open_loans = [loan for loan in associated_loans if loan.loan_status != 'Closed']
+
+        # Delete closed loans 
+        for loan in closed_loans:
+            db.session.delete(loan)
+        
+        # If there are open loans, prevent customer deletion
+        if open_loans:
+            flash(
+                f"Cannot delete customer ID {customer_id} because they have open loan(s).",
+                "error"
+            )
+            return redirect(url_for('customer.Customers'))
+        
+    associated_accounts = Account.query.filter_by(customer_id=customer_id).all()
+    if associated_accounts:
+        flash(
+                f"Cannot delete customer ID {customer_id} because they have open account(s).",
+                "error"
+            )
+        return redirect(url_for('customer.Customers'))
 
     if request.method == 'POST':
         # On confirmation, delete the customer
