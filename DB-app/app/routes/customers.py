@@ -11,7 +11,7 @@ def Customers():
     search_query = request.args.get('search', '').strip()
 
     if search_query:
-        # Filter customers by the search query (e.g., first name, last name, or email)
+        # Filter customers by the search query
         customers = Customer.query.filter(
             (Customer.first_name.ilike(f'%{search_query}%')) |
             (Customer.last_name.ilike(f'%{search_query}%')) |
@@ -71,7 +71,8 @@ def delete_confirmation():
                 "error"
             )
             return redirect(url_for('customer.Customers'))
-        
+    
+    # Check for associated accounts
     associated_accounts = Account.query.filter_by(customer_id=customer_id).all()
     if associated_accounts:
         flash(
